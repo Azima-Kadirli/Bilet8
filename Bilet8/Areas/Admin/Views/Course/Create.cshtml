@@ -1,0 +1,30 @@
+﻿@model CourseCreateVM
+<div class="container">
+    <div class="row">
+        <form method="post" asp-action="Create" enctype="multipart/form-data">
+            <div class="form-group">
+                <label asp-for="Name">Name</label>
+                <input asp-for="Name" class="form-control" placeholder="Enter Name">
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ReviewCount">ReviewCount</label>
+                <input asp-for="ReviewCount" type="number" class="form-control" placeholder="Enter ReviewCount">
+                <span asp-validation-for="ReviewCount" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Image">Image</label>
+                <input asp-for="Image" type="file" class="form-control" placeholder="Enter Image">
+                <span asp-validation-for="Image" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TeacherId"></label>
+                <select asp-for="TeacherId" asp-items="@ViewBag.Teacher" class="form-control">
+                    <option value="">Select Activity</option>
+                </select>
+                <span asp-validation-for="TeacherId" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Create</button>
+        </form>
+    </div>
+</div>
